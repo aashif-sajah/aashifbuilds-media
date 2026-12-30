@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { CTA, LINKEDIN, INSTAGRAM } from '../data/site';
+import { questionsPage } from '../data/schema';
+const qa: [string, string, string?][] = [
+  ['What do you do for a fitness coach?', 'I rewrite your LinkedIn and Instagram so people can see who you coach. Then I set up a page where they can book, and WhatsApp replies that go out while you train.', 'You also get one list of who asked, who booked and who needs a follow-up.'],
+  ['Who is it for?', 'Fitness coaches and personal trainers who work for themselves, in Dubai and the rest of the UAE first.', 'It suits you if clients come from referrals, or if you post often and few people ask about coaching.'],
+  ['What happens on the free audit?', 'We talk for 15 minutes on Google Meet. I look at your profile first and show you three things to fix.', 'You can fix them yourself. You don\'t have to buy anything.'],
+  ['How long does it take?', 'About 30 days. You send me photos and answers, and I build it.', 'After that we look at your enquiries and bookings once a week, and I fix what isn\'t working.'],
+  ['How much does it cost?', 'There\'s one fixed price, and I\'ll tell you on the call.'],
+  ['How many clients will I get?', 'I won\'t promise you a number.', 'If I don\'t think I can help, I\'ll say so.'],
+  ['Who owns the page and the lead list?', 'You do, even if you stop.'],
+  ['Why does replying fast matter?', 'Someone who asks your price at 4 pm may be asking other coaches too. If you see it three hours later, they may have picked one.', 'An automatic reply answers them while you\'re with a client, and you take over when you\'re free.'],
+  ['What should a coach\'s bio say?', 'Who you coach and what you help them do, in the first line.', '"Personal trainer, fitness enthusiast, DM me" could be any trainer. "I help busy dads in Dubai get strong in three sessions a week" tells one person it\'s for them.'],
+];
+---
+<Base title="Questions coaches ask about getting clients online | Aashif" description="What I do for fitness coaches in the UAE, what happens on the free 15-minute audit, how long it takes, and what a coach's bio should say." ld={questionsPage}>
+  <section class="wrap pt-6 pb-20 min-[900px]:pt-14 min-[900px]:pb-28">
+    <h1 class="max-w-[16ch] text-[clamp(2.6rem,5vw,4.2rem)]">Questions coaches ask</h1>
+    <div class="mt-10 min-[900px]:mt-16">
+      {qa.map(([q, a, b], i) => (
+        <section class:list={['grid gap-3 border-t py-8 min-[900px]:grid-cols-[5fr_7fr] min-[900px]:gap-12', i === 0 ? 'border-ink' : 'border-line']}>
+          <h2 class="!text-[1.35rem] !leading-snug !font-semibold !tracking-normal">{q}</h2>
+          <div class="max-w-[42rem]"><p>{a}</p>{b && <p class="mt-3 text-soft">{b}</p>}</div>
+        </section>
+      ))}
+    </div>
+    <div class="border-t border-ink pt-10"><p class="display text-[1.9rem] leading-[1.12] min-[900px]:text-[2.4rem]">Something else?</p><p class="mt-4">Ask me on <a class="link" href={LINKEDIN}>LinkedIn</a> or <a class="link" href={INSTAGRAM}>Instagram</a>, or bring it to the call.</p><p class="mt-7"><a class="btn" href="/#book">{CTA}</a></p></div>
+  </section>
+  <Footer slot="footer" />
+</Base>

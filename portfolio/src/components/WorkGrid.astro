@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { works } from '../data/work';
 import Path from './Path.astro';
+const phones = await Promise.all(works.map((w) => w.phone && getImage({ src: w.phone, widths: [360, 540], format: 'webp', quality: 78 })));
 ---
 <section id="work" class="sec wrap">
   <h2>Things I've built and co-founded</h2>
@@ -11,7 +12,7 @@ import Path from './Path.astro';
         {w.img ? (
           <div class:list={['aspect-[165/210] overflow-hidden bg-[#eee]', i < 2 ? 'min-[900px]:aspect-[2.05/1]' : 'min-[900px]:aspect-[1.78/1]']}>
             <picture>
-              {w.phone && <source media="(max-width: 899px)" srcset={w.phone.src} />}
+              {w.phone && <source media="(max-width: 899px)" srcset={phones[i]!.srcSet.attribute} sizes="50vw" />}
               <Image src={w.img} alt="" widths={[420, 700, 1100, 1400]} sizes={i < 2 ? '(min-width: 900px) 48vw, 50vw' : '(min-width: 900px) 32vw, 50vw'} class:list={['h-full w-full object-cover transition-[filter,transform] duration-500', w.slug === 'lex-rice-mill' ? 'object-right-top min-[900px]:object-top' : w.slug === 'uae-online-store' ? 'object-left-top min-[900px]:object-top' : 'object-top', !w.colour && 'min-[900px]:grayscale min-[900px]:group-hover:grayscale-0 min-[900px]:group-focus-visible:grayscale-0']} />
             </picture>
           </div>

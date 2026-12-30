@@ -9,6 +9,7 @@ import AuditBook from '../components/AuditBook.astro';
 import Footer from '../components/Footer.astro';
 import hero from '../assets/hero.png';
 import { CTA, LINKEDIN, INSTAGRAM } from '../data/site';
+import { site, person, service } from '../data/schema';
 const day = [
   ['4:10 pm', '"Hi, how much is personal training?"', "You're counting reps."],
   ['5:30 pm', 'Still not answered', 'Next client is already warming up.'],
@@ -16,7 +17,7 @@ const day = [
   ['7:16 pm', '"No worries, I found someone."', ''],
 ];
 ---
-<Base home title="Aashif | Be as good online as you are in the gym" description="I fix fitness coaches' LinkedIn and Instagram, and set up a system that answers new enquiries while they're training people. Book a free 15-min audit.">
+<Base home title="LinkedIn and Instagram for fitness coaches in the UAE | Aashif" description="I fix LinkedIn and Instagram for fitness coaches and personal trainers in Dubai and the UAE, and set up a system that answers enquiries while you train." ld={[site, person, service]}>
   <section class="wrap relative overflow-hidden min-[900px]:h-[min(calc(100svh-84px),880px)] min-[900px]:min-h-[640px]">
     <div class="absolute top-6 bottom-10 left-[84px] hidden rotate-180 items-center gap-5 text-sm text-soft [writing-mode:vertical-rl] min-[1100px]:flex" aria-hidden="true"><span>2027</span><i class="w-px flex-1 bg-[#ccc]"></i><span>For fitness coaches</span></div>
     <div class="relative z-10 flex h-full flex-col min-[1100px]:pl-[100px]">
@@ -60,10 +61,9 @@ const day = [
 
   <section id="about" class="wrap py-[72px] min-[900px]:py-[120px]">
     <div class="grid gap-9 min-[900px]:grid-cols-[560fr_650fr] min-[900px]:gap-[70px]">
-      <div class="grid aspect-[4/3] place-items-center bg-pale text-soft min-[900px]:aspect-auto min-[900px]:min-h-[640px]"><p class="small">New photo coming</p></div>
-      <div class="min-[900px]:py-6">
-        <h2>Good coaches shouldn't have to wait for referrals.</h2>
-        <div class="mt-7 max-w-[38rem] space-y-4">
+      <h2>Good coaches shouldn't have to wait for referrals.</h2>
+      <div>
+        <div class="max-w-[38rem] space-y-4 min-[900px]:pt-2">
           <p>You can be the best coach in your gym, and someone looking for a coach on their phone tonight still won't find you. The coaches I met were great at the job and hard to find online.</p>
           <p>I'm Aashif, a software engineering undergraduate. I've built websites and online stores for businesses in the UAE and Sri Lanka, and software that runs their daily work. One UAE store I rebuilt sold AED 302,215 in eleven months.</p>
           <p>For the last 90 days I've tested personal branding on myself. I put out 42 LinkedIn posts, checked what people read and what they skipped, and changed how I post.</p>

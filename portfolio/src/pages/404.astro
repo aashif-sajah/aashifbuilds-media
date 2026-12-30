@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base index={false} title="Page not found | Aashif" description="This page doesn't exist.">
+  <section class="wrap py-[72px] min-[900px]:py-[140px]">
+    <h1 class="text-[clamp(2.9rem,6vw,5.3rem)] leading-[1.02]">Nothing here.</h1>
+    <p class="mt-6 max-w-[30rem]">The link is old or has a typo in it. <a class="link" href="/">Go to the home page</a> or <a class="link" href="/#work">see my work</a>.</p>
+  </section>
+  <Footer slot="footer" />
+</Base>

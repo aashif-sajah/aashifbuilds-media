@@ -8,11 +8,11 @@ import { CTA, LINKEDIN, INSTAGRAM } from '../data/site';
       <p class="mt-8 max-w-[26rem] text-soft">Not a coach? If you run a business and want to be easier to find online, <a class="link text-ink" href={LINKEDIN}>message me too</a>.</p>
     </div>
     <div class="grid grid-cols-2 gap-8 min-[560px]:grid-cols-3">
-      {[['Page', [['Work', '/#work'], ['About', '/#about'], ['How it works', '/#how']]], ['Try', [['Live system', '/#try'], ['Profile check', '/#check'], ['Coach examples', '/#examples']]], ['Find me', [['LinkedIn', LINKEDIN], ['Instagram', INSTAGRAM]]]].map(([t, l]) => (
+      {[['Page', [['Work', '/#work'], ['About', '/#about'], ['How it works', '/#how'], ['Questions', '/questions/']]], ['Try', [['Live system', '/#try'], ['Profile check', '/#check'], ['Coach examples', '/#examples']]], ['Find me', [['LinkedIn', LINKEDIN], ['Instagram', INSTAGRAM]]]].map(([t, l]) => (
         <div><p class="small text-soft">{t}</p><ul>{(l as string[][]).map(([n, u]) => <li><a class="block py-1.5 hover:underline" href={u}>{n}</a></li>)}</ul></div>
       ))}
     </div>
   </div>
   <p class="mt-16 -ml-[.04em] whitespace-nowrap text-[17.8vw] leading-none tracking-[-.055em] min-[900px]:mt-40 min-[1440px]:text-[258px]" aria-hidden="true">aashifbuilds</p>
-  <div class="small mt-8 flex justify-between text-soft"><span>© 2027 Aashif Sajah</span><a href="#main">Back to top ↑</a></div>
+  <div class="small mt-8 flex justify-between text-soft"><span>© 2027 Aashif Sajah</span><a class="-my-2 py-2" href="#main">Back to top ↑</a></div>
 </footer>

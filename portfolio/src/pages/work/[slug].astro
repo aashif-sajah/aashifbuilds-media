@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import Path from '../../components/Path.astro';
 import { works } from '../../data/work';
 import { CTA } from '../../data/site';
+import { workPage } from '../../data/schema';
 import full from '../../assets/work/fullpg.jpg';
 import s1 from '../../assets/work/st1.jpg';
 import s3 from '../../assets/work/st3.jpg';
@@ -16,7 +17,7 @@ const index = [...w.parts.map((p) => p[0]), ...(star ? ["How it's built", 'Scree
 const marks = [[2, 82], [8, 14], [54, 66], [69, 42], [87, 44]];
 const row = 'scroll-mt-8 grid gap-3 border-t border-line py-9 min-[900px]:grid-cols-[3fr_9fr] min-[900px]:gap-6';
 ---
-<Base title={`${w.name} | Aashif`} description={w.intro}>
+<Base title={`${w.name}: ${w.sub} | Aashif`} description={`${w.intro} ${w.parts[0][1]}`} ld={workPage(w)}>
   <div class="wrap pb-16 min-[900px]:grid min-[900px]:grid-cols-[2fr_10fr] min-[900px]:gap-6">
     <aside class="pt-4 min-[900px]:pt-6">
       <div class="min-[900px]:sticky min-[900px]:top-8">

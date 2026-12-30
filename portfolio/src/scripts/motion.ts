@@ -9,7 +9,7 @@ if (fill && day && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const text = fill.textContent!;
     const words = text.split(' ').map((w) => { const s = document.createElement('span'); s.textContent = w; return s; });
     fill.replaceChildren(...words.flatMap((w) => [w, document.createTextNode(' ')]));
-    gsap.fromTo(words, { color: '#a3a3a3' }, { color: '#111111', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: fill, start: 'top 82%', end: 'top 38%', scrub: 0.5 } });
+    gsap.fromTo(words, { color: '#767676' }, { color: '#111111', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: fill, start: 'top 82%', end: 'top 38%', scrub: 0.5 } });
     // only hide lines that are still below the screen, so nothing blinks out
     if (day.getBoundingClientRect().top > innerHeight * 0.9)
       gsap.from(day.children, { opacity: 0, y: 14, duration: 0.5, stagger: 0.35, ease: 'power2.out', scrollTrigger: { trigger: day, start: 'top 78%', once: true } });

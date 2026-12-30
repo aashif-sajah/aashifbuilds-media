@@ -1,5 +1,8 @@
 ---
 import { LINKEDIN, INSTAGRAM, BOOKING_URL } from '../data/site';
+// Google only lets the long address with gv=true sit inside a page
+const inPage = BOOKING_URL.startsWith('https://calendar.google.com/');
+const frame = inPage ? `${BOOKING_URL.split('?')[0]}?gv=true` : '';
 ---
 <section id="check" class="sec wrap">
   <div class="grid gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-20" data-audit>
@@ -30,8 +33,10 @@ import { LINKEDIN, INSTAGRAM, BOOKING_URL } from '../data/site';
       <p class="small mt-5 border-l-[3px] border-ink pl-3" data-startwith hidden></p>
     </div>
     <div>
-      {BOOKING_URL ? (
-        <iframe src={BOOKING_URL} title="Pick a time" class="h-[680px] w-full border border-line" loading="lazy"></iframe>
+      {inPage ? (
+        <iframe src={frame} title="Pick a time for the free audit" class="h-[720px] w-full border border-line" loading="lazy"></iframe>
+      ) : BOOKING_URL ? (
+        <div class="border-t border-line pt-6"><p class="display text-[1.6rem] leading-[1.18] min-[900px]:text-[1.9rem]">Pick a time in my calendar. Google sends you the Meet link by email.</p><p class="mt-6"><a class="btn" href={BOOKING_URL} target="_blank" rel="noopener">See the free times</a></p></div>
       ) : (
         <div data-book>
           <div class="min-[900px]:grid min-[900px]:grid-cols-5 min-[900px]:gap-2.5" data-days><p class="text-soft">Times load here. If they don't, message me below.</p></div>
