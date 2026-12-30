@@ -1,0 +1,47 @@
+---
+const steps = [
+  ['We talk', '15 minutes on Google Meet. I look at your profile first and show you three things to fix.'],
+  ['I build it', 'It takes about 30 days. You send me photos and answers.'],
+  ['We check it', "Once a week we look at your enquiries and bookings, and I fix what isn't working."],
+];
+const faq = [
+  ["There's one fixed price.", "I'll tell you on the call."],
+  ['The page and the lead list are yours,', 'even if you stop.'],
+  ["I won't promise you a number of clients.", "If I don't think I can help, I'll say so."],
+];
+---
+<section id="how" class="sec wrap">
+  <h2>Three steps</h2>
+  <div class="mt-9 grid gap-10 min-[900px]:mt-12 min-[900px]:grid-cols-[5fr_7fr] min-[900px]:gap-[90px]">
+    <div class="steps border-t border-line" data-steps>
+      <i class="bar" aria-hidden="true"></i>
+      {steps.map(([t, d], i) => (<>
+        <button type="button" class="step text-[1.45rem]" aria-expanded={i === 0 ? 'true' : 'false'}><b>{i + 1}. {t}</b></button>
+        <div class="step-body"><p>{d}</p></div>
+      </>))}
+    </div>
+    <div class="roll h-[432px] border border-line min-[900px]:h-[400px]"><div class="reel" data-reel>
+      <div class="flex h-[430px] flex-col p-6 min-[900px]:h-[398px] min-[900px]:p-9">
+        <div class="flex justify-between"><span class="small text-soft">Your profile, with my notes</span><span class="tag">Example</span></div>
+        <p class="mt-5 text-lg text-soft min-[900px]:text-2xl">Personal trainer | Fitness enthusiast | DM me</p>
+        <ol class="mt-auto">{['Say who you coach in this line', 'Swap the gym logo for your face', 'Give people one way to ask'].map((x, i) => <li class="flex gap-5 border-t border-line py-3"><span class="text-alert">{i + 1}</span>{x}</li>)}</ol>
+      </div>
+      <div class="flex h-[430px] flex-col p-6 min-[900px]:h-[398px] min-[900px]:p-9">
+        <div class="flex justify-between"><span class="small text-soft">Before and after</span><span class="tag">Example</span></div>
+        <p class="mt-5 text-soft line-through">Personal trainer | Fitness enthusiast | DM me</p>
+        <p class="display mt-2 text-[1.6rem] leading-[1.12] min-[900px]:text-[2.2rem]">I help busy dads in Dubai get strong in three sessions a week</p>
+        <dl class="mt-auto">{[['Profile', 'Rewritten'], ['Booking page', 'Live'], ['WhatsApp replies', 'Waiting for your answers']].map(([a, b], i) => <div class="flex justify-between gap-4 border-t border-line py-2.5"><dt>{a}</dt><dd class={i === 2 ? 'text-right text-alert' : 'text-soft'}>{b}</dd></div>)}</dl>
+      </div>
+      <div class="flex h-[430px] flex-col p-6 min-[900px]:h-[398px] min-[900px]:p-9">
+        <div class="flex justify-between"><span class="small text-soft">This week's list</span><span class="tag">Example</span></div>
+        <p class="display mt-5 text-[1.6rem] leading-[1.12] min-[900px]:text-[2.2rem]">Who asked, who booked, who still needs you</p>
+        <dl class="mt-auto">{[['Sara', 'Needs a reply'], ['Khalid', 'Check in on Friday'], ['Maya', 'Booked, Thursday 1 pm']].map(([a, b], i) => <div class="flex justify-between gap-4 border-t border-line py-2.5"><dt>{a}</dt><dd class={i === 0 ? 'text-alert' : 'text-soft'}>{b}</dd></div>)}</dl>
+      </div>
+    </div></div>
+  </div>
+  <div class="mt-16 border-t border-ink pt-6 min-[900px]:mt-24">
+    <h3>Before you ask</h3>
+    <div class="mt-5 grid gap-x-12 min-[900px]:grid-cols-3">{faq.map(([a, b]) => <p class="border-t border-line py-4"><b class="font-semibold">{a}</b> {b}</p>)}</div>
+  </div>
+</section>
+<script>import { initSteps } from '../scripts/steps'; initSteps();</script>

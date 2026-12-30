@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --color-ink: #111111;
+  --color-soft: #666666;
+  --color-line: #d9d9d9;
+  --color-pale: #f2f2f0;
+  --color-alert: #d9430b;
+  --color-chat: #15803d;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; font-size: 18px; line-height: 1.5; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  h1, h2, .display { font-weight: 300; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+  h2 { font-size: clamp(2.2rem, 4.2vw, 3.75rem); }
+  h3 { font-weight: 600; font-size: 1.19rem; line-height: 1.3; }
+  button { cursor: pointer; text-align: left; }
+  a.link, .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  a.link:hover, .link:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  @media (min-width: 900px) { body { padding-bottom: 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+}
+
+@layer components {
+  .wrap { max-width: 1440px; margin-inline: auto; padding-inline: max(22px, env(safe-area-inset-left)); }
+  .sec { padding-block: 72px; }
+  .btn { display: inline-block; background: #111; color: #fff; padding: 14px 22px; font-weight: 500; font-size: 17px; line-height: 1.4; transition: background .2s; }
+  .btn:hover { background: #333; }
+  .small { font-size: 15px; line-height: 1.42; }
+  .tag { display: inline-block; border: 1px solid var(--color-alert); color: #c23a08; font-size: 14px; padding: 2px 9px; line-height: 1.4; }
+  .pick { border: 1px solid #ccc; padding: 13px 18px; min-height: 48px; transition: border-color .2s; }
+  .pick:hover { border-color: #111; }
+  .pick[aria-pressed='true'] { background: #111; border-color: #111; color: #fff; }
+  @media (min-width: 900px) { .wrap { padding-inline: 80px; } .sec { padding-block: 120px; } }
+
+  /* phone shell: a real iPhone on a laptop, nothing on a phone */
+  .bubble { width: fit-content; max-width: 82%; padding: 10px 14px; font-size: 15.5px; line-height: 1.38; }
+  .them { background: #f1f2f4; color: #33363b; border-radius: 12px 12px 12px 3px; margin-right: auto; }
+  .me { background: var(--color-chat); color: #fff; border-radius: 12px 12px 3px 12px; margin-left: auto; }
+  .chrome { display: none; }
+  @media (min-width: 900px) {
+    .chrome { display: flex; }
+    .iphone { width: 372px; height: 762px; border-radius: 62px; padding: 4px; position: relative; background: linear-gradient(90deg, #8d8d90, #e9e9ea 3%, #b9b9bc 6%, #b9b9bc 94%, #e9e9ea 97%, #8d8d90); box-shadow: 0 26px 50px #0000001c; }
+    .bezel { background: #000; border-radius: 58px; height: 100%; padding: 11px; }
+    .screen { background: #fff; border-radius: 47px; height: 100%; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+    .thread { flex: 1; overflow-y: auto; padding: 14px 14px 10px; scrollbar-width: none; }
+    .bubble { font-size: 14.5px; }
+  }
+
+  /* steps with a sliding bar and a picture that rolls */
+  .steps { position: relative; }
+  .steps .bar { position: absolute; left: 0; top: 0; width: 3px; background: #111; transition: transform .45s cubic-bezier(.3,.7,.2,1), height .45s cubic-bezier(.3,.7,.2,1); }
+  .step { display: block; width: 100%; padding: 20px 0 20px 26px; border-bottom: 1px solid var(--color-line); color: #666; }
+  .step[aria-expanded='true'] { color: #111; }
+  .step b { font-weight: 600; }
+  .step-body { display: none; padding: 0 0 22px 26px; margin-top: -8px; border-bottom: 1px solid var(--color-line); }
+  .step[aria-expanded='true'] { border-bottom-color: transparent; }
+  .step[aria-expanded='true'] + .step-body { display: block; }
+  .roll { overflow: hidden; }
+  .reel { transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+}

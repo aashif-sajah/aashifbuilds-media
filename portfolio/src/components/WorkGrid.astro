@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import { works } from '../data/work';
+import Path from './Path.astro';
+---
+<section id="work" class="sec wrap">
+  <h2>Things I've built and co-founded</h2>
+  <div class="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-6 min-[900px]:mt-12 min-[900px]:grid-cols-6 min-[900px]:gap-x-6 min-[900px]:gap-y-9">
+    {works.map((w, i) => (
+      <a href={`/work/${w.slug}/`} class:list={['group block', i === 0 && 'col-span-2', i < 2 ? 'min-[900px]:col-span-3' : 'min-[900px]:col-span-2']}>
+        {w.img ? (
+          <div class:list={['aspect-[165/210] overflow-hidden bg-[#eee]', i < 2 ? 'min-[900px]:aspect-[2.05/1]' : 'min-[900px]:aspect-[1.78/1]']}>
+            <picture>
+              {w.phone && <source media="(max-width: 899px)" srcset={w.phone.src} />}
+              <Image src={w.img} alt="" widths={[420, 700, 1100, 1400]} sizes={i < 2 ? '(min-width: 900px) 48vw, 50vw' : '(min-width: 900px) 32vw, 50vw'} class:list={['h-full w-full object-cover transition-[filter,transform] duration-500', w.slug === 'lex-rice-mill' ? 'object-right-top min-[900px]:object-top' : w.slug === 'uae-online-store' ? 'object-left-top min-[900px]:object-top' : 'object-top', !w.colour && 'min-[900px]:grayscale min-[900px]:group-hover:grayscale-0 min-[900px]:group-focus-visible:grayscale-0']} />
+            </picture>
+          </div>
+        ) : (
+          <div class="flex flex-col justify-between gap-8 border-t border-ink pt-3 min-[900px]:aspect-[2.05/1] min-[900px]:border min-[900px]:border-line min-[900px]:p-8 min-[900px]:group-hover:border-ink">
+            <p class="display text-[1.65rem] leading-[1.1] min-[900px]:text-[2.2rem]">From a stranger reading a post to a call in the calendar.</p>
+            <Path />
+          </div>
+        )}
+        <p class="mt-2.5 leading-snug min-[900px]:flex min-[900px]:justify-between min-[900px]:gap-4"><b class="font-semibold group-hover:underline underline-offset-4">{w.name}</b><span class="small block text-soft">{w.sub}</span></p>
+      </a>
+    ))}
+  </div>
+  <p class="mt-8 text-soft">Most of my other client work is confidential.</p>
+</section>

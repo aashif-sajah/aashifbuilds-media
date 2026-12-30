@@ -1,0 +1,75 @@
+---
+const coaches = [
+  { id: 'omar', name: 'Omar, personal trainer', first: 'Omar', does: 'Omar does', line: 'Works at a gym in Dubai. Lives on referrals.',
+    now: 'Certified PT. Fitness lover. DM for sessions.', after: 'I help men over 35 get strong again, three mornings a week in Dubai.',
+    set: ['WhatsApp answers while he trains', 'A page where people pick a trial session', 'Two reels a week, filmed between clients'],
+    weeks: [
+      ['Say who he coaches', 'I rewrite the first line, the photo and the About text.', 'A stranger reads his bio and sees any trainer.', 'They read one line and know if it is for them.', 'Sends me photos and tells me about his favourite clients.'],
+      ['Give people a reason to look', 'Post and reel ideas, taken from questions clients ask him.', 'He posts gym clips when he remembers.', 'Two reels a week, each answering one real question.', 'Films between clients, on his phone.'],
+      ['Answer while he trains', "WhatsApp replies go out when he can't. A page lets people pick a trial session.", 'Someone asks at 6:12. Omar sees it after his last client.', 'Someone asks at 6:12. They get an answer and two times to pick from.', 'Sends me his prices, free hours and the questions people always ask.'],
+      ["Check what's working", 'We go through every enquiry together.', 'Old messages sit somewhere in WhatsApp.', 'One list shows who asked, who booked and who needs a follow-up.', 'Spends 20 minutes with me on a call.'],
+    ] },
+  { id: 'lina', name: 'Lina, online coach', first: 'Lina', does: 'Lina does', line: 'Coaches fat loss online. Posts often, few people ask.',
+    now: 'Online coach. Helping you be your best self.', after: 'I help busy mums lose fat with 30-minute home workouts.',
+    set: ['Four questions before a call, so she talks to the right people', 'One list of who asked and who needs a reply', 'Post ideas from questions her clients already ask'],
+    weeks: [
+      ['Say who she coaches', 'I rewrite the bio and cut it to one clear offer and one link.', 'The bio could belong to any coach.', 'Busy mums see themselves in the first line.', 'Tells me which clients she likes working with.'],
+      ['Turn posts into questions', 'Post ideas from what her clients already ask, each with one next step.', 'People like the post and scroll on.', 'Every post tells them what to do if it sounds like them.', 'Sends me screenshots of questions, with names hidden.'],
+      ['Talk to the right people', 'Four short questions before anyone can book a call.', 'Calls with people who only want a free plan.', 'She knows their goal and their week before the call starts.', 'Tells me who she can help, and who should go elsewhere.'],
+      ["Check what's working", 'We go through every enquiry together.', 'She guesses which post brought someone in.', 'One list shows who asked, where from, and who needs a reply.', 'Spends 20 minutes with me on a call.'],
+    ] },
+];
+---
+<section id="examples" class="sec wrap">
+  <h2>What it could look like for you</h2>
+  <div class="mt-10 grid gap-14 min-[900px]:mt-12 min-[900px]:grid-cols-2 min-[900px]:gap-x-[90px]">
+    {coaches.map((c) => (
+      <article>
+        <div class="flex items-center justify-between gap-4"><h3 class="text-2xl">{c.name}</h3><span class="tag">Example</span></div>
+        <p class="mt-1 mb-5 text-soft">{c.line}</p>
+        <div class="border-t border-line py-4"><p class="small text-soft">Profile now</p><p class="text-xl text-soft">"{c.now}"</p></div>
+        <div class="border-t border-line py-4"><p class="small text-soft">Profile after</p><p class="display mt-1 text-[1.75rem] leading-[1.12] min-[900px]:text-[2.05rem]">{c.after}</p></div>
+        <div class="border-t border-line pt-4 pb-6"><p class="small text-soft">What I'd set up</p>{c.set.map((x) => <p class="mt-1">{x}</p>)}</div>
+        <button type="button" class="link py-2" data-walk={c.id} aria-expanded="false" aria-controls={`walk-${c.id}`}>Walk through {c.first}'s 30 days</button>
+      </article>
+    ))}
+  </div>
+  {coaches.map((c) => (
+    <div id={`walk-${c.id}`} class="mt-16 scroll-mt-8 border-t border-ink pt-8" data-panel hidden>
+      <div class="flex items-center gap-4"><span class="text-soft">{c.name}</span><span class="tag">Example</span></div>
+      <h3 class="display mt-3 text-[2.2rem] font-light min-[900px]:text-[3.2rem]" tabindex="-1">{c.first}'s first 30 days</h3>
+      <div class="mt-9 grid gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-[90px]">
+        <div class="steps border-t border-line" data-steps>
+          <i class="bar" aria-hidden="true"></i>
+          {c.weeks.map((w, i) => (<>
+            <button type="button" class="step grid grid-cols-[92px_1fr] gap-4" aria-expanded={i === 0 ? 'true' : 'false'}><span>Week {i + 1}</span><b>{w[0]}</b></button>
+            <div class="step-body"><p class="min-[560px]:pl-[108px]">{w[1]}</p>
+              <dl class="mt-5 min-[900px]:hidden">{[['Before', w[2]], ['After', w[3]], [c.does, w[4]]].map(([t, d]) => <div class="grid grid-cols-[92px_1fr] gap-4 border-t border-line py-3"><dt class="text-soft">{t}</dt><dd>{d}</dd></div>)}</dl>
+            </div>
+          </>))}
+        </div>
+        <div class="roll hidden h-[430px] min-[900px]:block" aria-hidden="true"><div class="reel" data-reel>
+          {c.weeks.map((w, i) => (
+            <div class="h-[430px]"><p class="small pb-4 text-soft">What changes in week {i + 1}</p>
+              <div class="grid grid-cols-[110px_1fr] gap-4 border-t border-line py-5 text-soft"><span>Before</span><span>{w[2]}</span></div>
+              <div class="grid grid-cols-[110px_1fr] gap-4 border-t border-ink py-5"><b class="font-semibold">After</b><span class="display text-[2rem] leading-[1.15]">{w[3]}</span></div>
+              <div class="grid grid-cols-[110px_1fr] gap-4 border-t border-line py-5"><span class="text-soft">{c.does}</span><span>{w[4]}</span></div>
+            </div>))}
+        </div></div>
+      </div>
+    </div>
+  ))}
+</section>
+<script>
+  import { layoutSteps } from '../scripts/steps';
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-walk]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    btns.forEach((x) => { const on = x === b && open; x.setAttribute('aria-expanded', String(on)); document.getElementById(`walk-${x.dataset.walk}`)!.hidden = !on; });
+    if (!open) return;
+    const p = document.getElementById(`walk-${b.dataset.walk}`)!;
+    layoutSteps(p.querySelector('[data-steps]')!);
+    p.querySelector<HTMLElement>('h3')!.focus({ preventScroll: true });
+    p.scrollIntoView();
+  }));
+</script>

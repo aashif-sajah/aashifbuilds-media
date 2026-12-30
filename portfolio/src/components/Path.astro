@@ -1,0 +1,4 @@
+---
+const s = [['Post', 'They feel understood'], ['Profile', 'They see who I help'], ['Message', 'We talk, no pitch'], ['Call', 'They pick a time']];
+---
+<ol class="grid grid-cols-2 gap-x-5 gap-y-4 min-[560px]:grid-cols-4">{s.map(([a, b], i) => <li class="border-t border-ink pt-2 leading-snug"><span class="small text-soft">{i + 1}</span><b class="block font-semibold">{a}</b><span class="small text-soft">{b}</span></li>)}</ol>

@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+import Examples from '../components/Examples.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import How from '../components/How.astro';
+import AuditBook from '../components/AuditBook.astro';
+import Footer from '../components/Footer.astro';
+import hero from '../assets/hero.png';
+import { CTA, LINKEDIN, INSTAGRAM } from '../data/site';
+const day = [
+  ['4:10 pm', '"Hi, how much is personal training?"', "You're counting reps."],
+  ['5:30 pm', 'Still not answered', 'Next client is already warming up.'],
+  ['7:15 pm', '"Hi, sorry, I was training. Are you still looking?"', 'Between two clients.'],
+  ['7:16 pm', '"No worries, I found someone."', ''],
+];
+---
+<Base home title="Aashif | Be as good online as you are in the gym" description="I fix fitness coaches' LinkedIn and Instagram, and set up a system that answers new enquiries while they're training people. Book a free 15-min audit.">
+  <section class="wrap relative overflow-hidden min-[900px]:h-[min(calc(100svh-84px),880px)] min-[900px]:min-h-[640px]">
+    <div class="absolute top-6 bottom-10 left-[84px] hidden rotate-180 items-center gap-5 text-sm text-soft [writing-mode:vertical-rl] min-[1100px]:flex" aria-hidden="true"><span>2027</span><i class="w-px flex-1 bg-[#ccc]"></i><span>For fitness coaches</span></div>
+    <div class="relative z-10 flex h-full flex-col min-[1100px]:pl-[100px]">
+      <p class="small mt-1 text-soft min-[1100px]:sr-only">For fitness coaches</p>
+      <dl class="mt-4 flex gap-14 text-[15px] leading-[1.35] text-soft">
+        <div class="flex flex-col-reverse"><dt>projects<br />worked on</dt><dd class="display text-[2.6rem] leading-[1.15] text-ink min-[900px]:text-[3.1rem]">13+</dd></div>
+        <div class="flex flex-col-reverse"><dt>companies<br />co-founded</dt><dd class="display text-[2.6rem] leading-[1.15] text-ink min-[900px]:text-[3.1rem]">2</dd></div>
+      </dl>
+      <h1 class="mt-7 text-[clamp(2.9rem,6vw,5.3rem)] leading-[1.02] min-[900px]:mt-auto">Be as good online <br class="hidden min-[900px]:block" />as you are <br class="hidden min-[900px]:block" />in the gym.</h1>
+      <p class="mt-6 max-w-[30rem] text-[1.12rem] text-[#444] min-[900px]:mt-10 min-[900px]:max-w-[26rem] min-[1200px]:max-w-[30rem]">I'm Aashif. I fix your LinkedIn and Instagram, and set up a system that answers new enquiries while you're training people.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 min-[900px]:mb-12 min-[900px]:max-[1239px]:flex-col min-[900px]:max-[1239px]:items-start"><a class="btn hidden min-[900px]:inline-block" href="#book">{CTA}</a><span class="small text-[#555]">Or message me: <a class="link" href={LINKEDIN}>LinkedIn</a> · <a class="link" href={INSTAGRAM}>Instagram</a></span></div>
+    </div>
+    <Image src={hero} alt="Aashif, in a striped shirt, looking at the camera" priority widths={[420, 800, 1100, 1404]} sizes="(min-width: 900px) 58vw, 100vw" class="mx-auto mt-4 w-full max-w-[30rem] min-[900px]:absolute min-[900px]:right-[-1%] min-[900px]:bottom-0 min-[900px]:mt-0 min-[900px]:h-auto min-[900px]:max-h-[96%] min-[900px]:w-[min(57%,830px)] min-[900px]:max-w-none min-[900px]:object-contain min-[900px]:object-bottom" />
+  </section>
+
+  <section class="sec wrap border-t border-line min-[900px]:border-0">
+    <div class="grid gap-12 min-[900px]:grid-cols-[600fr_570fr] min-[900px]:gap-[90px]">
+      <div>
+        <h2>They messaged you while you were on the gym floor.</h2>
+        <div class="mt-7 max-w-[32rem] space-y-4 min-[900px]:mt-9">
+          <p>They saw your post and asked your price. You saw it three hours later, between two clients. By then they had asked someone else.</p>
+          <p>And nobody taught you the online part. Your certification covered training. It didn't cover what to write in a bio, or why one reel gets 40 views and the next gets 4,000.</p>
+          <p>So the post stays in your notes, and last week's enquiries are somewhere in WhatsApp.</p>
+        </div>
+      </div>
+      <ol class="min-[900px]:pt-2" data-day>
+        {day.map(([t, a, b], i) => (
+          <li class:list={['grid grid-cols-[92px_1fr] gap-4 border-t border-line py-5 min-[900px]:grid-cols-[110px_1fr] min-[900px]:gap-7', i === 3 && 'border-b']}>
+            <span class:list={['text-[1.35rem] leading-tight font-light min-[900px]:text-[1.6rem]', i === 1 && 'text-alert']}>{t}</span>
+            <div><h3 class={i === 1 ? 'text-alert' : ''}>{a}</h3>{b && <span class="text-soft">{b}</span>}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="display mt-16 max-w-[62rem] text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[1.12] min-[900px]:mt-32" data-fill>You spent years getting good at this. You shouldn't lose a client to someone who just replies faster.</p>
+  </section>
+
+  <Demo />
+  <Examples />
+  <WorkGrid />
+
+  <section id="about" class="wrap py-[72px] min-[900px]:py-[120px]">
+    <div class="grid gap-9 min-[900px]:grid-cols-[560fr_650fr] min-[900px]:gap-[70px]">
+      <div class="grid aspect-[4/3] place-items-center bg-pale text-soft min-[900px]:aspect-auto min-[900px]:min-h-[640px]"><p class="small">New photo coming</p></div>
+      <div class="min-[900px]:py-6">
+        <h2>Good coaches shouldn't have to wait for referrals.</h2>
+        <div class="mt-7 max-w-[38rem] space-y-4">
+          <p>You can be the best coach in your gym, and someone looking for a coach on their phone tonight still won't find you. The coaches I met were great at the job and hard to find online.</p>
+          <p>I'm Aashif, a software engineering undergraduate. I've built websites and online stores for businesses in the UAE and Sri Lanka, and software that runs their daily work. One UAE store I rebuilt sold AED 302,215 in eleven months.</p>
+          <p>For the last 90 days I've tested personal branding on myself. I put out 42 LinkedIn posts, checked what people read and what they skipped, and changed how I post.</p>
+          <p>Now I'm bringing all of it to fitness coaches. You look after your clients. I look after your profile, your words and the system that answers when you can't.</p>
+          <p><b class="font-semibold">You've already done the hard part. People just need to see it.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <How />
+  <AuditBook />
+  <Footer slot="footer" />
+</Base>
+<script>import '../scripts/motion';</script>

@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import { CTA } from '../data/site';
+interface Props { title: string; description: string; home?: boolean }
+const { title, description, home = false } = Astro.props;
+const h = home ? '' : '/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a href="#main" class="btn fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">Skip to the page</a>
+    <header class="wrap relative z-20 flex items-center gap-8 py-5 text-base lg:py-8">
+      <a href="/" class="mr-auto text-xl font-semibold lg:mr-8">Aashif</a>
+      <nav class="hidden gap-8 min-[900px]:flex" aria-label="Main">
+        <a class="hover:underline" href={`${h}#work`}>Work</a>
+        <a class="hover:underline" href={`${h}#about`}>About</a>
+        <a class="hover:underline" href={`${h}#how`}>How it works</a>
+      </nav>
+      <a class="link ml-auto hidden min-[900px]:block" href={`${h}#book`}>{CTA}</a>
+      <details class="relative min-[900px]:hidden" data-menu>
+        <summary class="cursor-pointer list-none py-2 [&::-webkit-details-marker]:hidden">Menu</summary>
+        <nav class="absolute right-0 top-full w-56 border border-ink bg-white" aria-label="Menu">
+          {[['Live system', 'try'], ['Coach examples', 'examples'], ['Work', 'work'], ['About', 'about'], ['How it works', 'how'], ['Profile check', 'check']].map(([t, id]) => (
+            <a class="block border-b border-line px-4 py-3 last:border-0" href={`${h}#${id}`}>{t}</a>
+          ))}
+        </nav>
+      </details>
+    </header>
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <div data-bookbar class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white px-[22px] pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] min-[900px]:hidden">
+      <a class="btn w-full text-center" href={`${h}#book`}>{CTA}</a>
+    </div>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+      menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menu.open = false; });
+      // no second booking button while the booking section is on screen
+      const book = document.querySelector('#book'), bar = document.querySelector('[data-bookbar]');
+      if (book && bar) new IntersectionObserver(([e]) => bar.classList.toggle('invisible', e.isIntersecting)).observe(book);
+    </script>
+  </body>
+</html>

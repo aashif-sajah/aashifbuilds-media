@@ -1,0 +1,147 @@
+---
+import { LINKEDIN, INSTAGRAM, BOOKING_URL } from '../data/site';
+---
+<section id="check" class="sec wrap">
+  <div class="grid gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-20" data-audit>
+    <div>
+      <h2>Would a stranger know who you coach?</h2>
+      <p class="mt-4 mb-7">Check your profile in about a minute. No email needed.</p>
+      <div data-quiz>
+        <p class="small text-soft" data-count>Question 1 of 6</p>
+        <h3 class="mt-0.5 mb-4 text-[1.4rem]" data-q tabindex="-1">Does your photo show your face clearly?</h3>
+        <div class="grid grid-cols-3 gap-2.5 min-[900px]:max-w-[34rem]" data-answers></div>
+        <button type="button" class="link small mt-4 py-2" data-back hidden>Back one question</button>
+      </div>
+    </div>
+    <div class="min-[900px]:border-l min-[900px]:border-line min-[900px]:pl-12" aria-live="polite">
+      <p class="small text-soft" data-label>Example result</p>
+      <h3 class="mt-0.5 mb-4 text-[1.4rem]" data-title>Three things to fix first</h3>
+      <ol data-fixes></ol>
+      <p class="mt-5" data-next hidden><a class="btn" href="#book">Fix these with me, free</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="wrap pt-4 pb-20 min-[900px]:pb-28">
+  <div class="grid gap-9 border-t border-ink pt-10 min-[900px]:grid-cols-[4fr_8fr] min-[900px]:gap-16">
+    <div>
+      <h2>Pick a time.</h2>
+      <p class="mt-4">15 minutes, free, on Google Meet. You leave with three things to fix on your profile.</p>
+      <p class="small mt-5 border-l-[3px] border-ink pl-3" data-startwith hidden></p>
+    </div>
+    <div>
+      {BOOKING_URL ? (
+        <iframe src={BOOKING_URL} title="Pick a time" class="h-[680px] w-full border border-line" loading="lazy"></iframe>
+      ) : (
+        <div data-book>
+          <div class="min-[900px]:grid min-[900px]:grid-cols-5 min-[900px]:gap-2.5" data-days><p class="text-soft">Times load here. If they don't, message me below.</p></div>
+          <p class="small mt-4 text-soft">Dubai time (GMT+4). I'll confirm by message.</p>
+          <div class="mt-6 border-t border-ink pt-5" data-send hidden>
+            <h3 data-picked tabindex="-1"></h3>
+            <p class="mt-1">Copy this and send it to me. I'll reply with the Google Meet link.</p>
+            <p class="mt-4 bg-pale p-4" data-text></p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a class="btn" href={LINKEDIN} target="_blank" rel="noopener" data-copy>Copy and open LinkedIn</a>
+              <a class="link py-2" href="https://ig.me/m/aashifbuilds" target="_blank" rel="noopener" data-copy>Copy and open Instagram</a>
+            </div>
+            <p class="small mt-3 text-soft" role="status" data-status></p>
+          </div>
+        </div>
+      )}
+      <p class="small mt-5 text-soft">None of these work? Message me on <a class="link text-ink" href={LINKEDIN}>LinkedIn</a> or <a class="link text-ink" href={INSTAGRAM}>Instagram</a>.</p>
+    </div>
+  </div>
+</section>
+<script>
+  // Profile check. Everything stays in the page: nothing is sent or stored.
+  // Order of `fix` is the order of importance.
+  const Q = [
+    { q: 'Does your photo show your face clearly?', rank: 4, fix: ['Use a photo that shows your face', 'People book a person, not a logo.'] },
+    { q: 'Does your bio say who you help?', rank: 1, fix: ['Say who you coach in the first line', 'Right now it could be any trainer.'] },
+    { q: 'Is there one clear way to ask you about coaching?', rank: 2, fix: ['Give people one way to ask', 'If you have three links, keep one.'] },
+    { q: 'Do new messages get an answer within the hour?', rank: 3, fix: ['Answer within the hour', 'Even a short automatic reply helps.'] },
+    { q: 'Did your last few posts answer something a client asked you?', rank: 5, fix: ['Post what clients already ask you', 'Their questions are your best ideas.'] },
+    { q: 'Do you keep one list of everyone who asked?', rank: 6, fix: ['Keep one list of who asked', 'Otherwise they get lost in WhatsApp.'] },
+  ];
+  const A = ['Yes', 'Sort of', 'No'];
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const got: number[] = [];
+  let first = '';
+  const draw = (list: string[][]) => {
+    $('[data-fixes]').replaceChildren(...list.map(([t, d], i) => {
+      const li = document.createElement('li');
+      li.className = 'flex gap-5 border-t border-line py-3.5';
+      li.innerHTML = '<span class="text-alert"></span><div><b class="font-semibold"></b><div class="small text-soft"></div></div>';
+      li.children[0].textContent = String(i + 1);
+      li.children[1].children[0].textContent = t; li.children[1].children[1].textContent = d;
+      return li;
+    }));
+  };
+  const step = (focus = true) => {
+    const i = got.length, box = $('[data-answers]');
+    $('[data-back]').hidden = i === 0;
+    if (i < Q.length) {
+      $('[data-count]').textContent = `Question ${i + 1} of ${Q.length}`; $('[data-q]').textContent = Q[i].q;
+      box.hidden = false;
+      box.replaceChildren(...A.map((t, n) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; b.textContent = t; b.onclick = () => { got.push(n); step(); }; return b; }));
+      if (focus) $('[data-q]').focus({ preventScroll: true });
+      return;
+    }
+    const weak = Q.map((x, n) => ({ ...x, a: got[n] })).filter((x) => x.a > 0).sort((x, y) => y.a - x.a || x.rank - y.rank).slice(0, 3);
+    box.hidden = true;
+    $('[data-count]').textContent = 'All 6 answered';
+    $('[data-label]').textContent = 'Your result';
+    $('[data-next]').hidden = false;
+    const words = ['', 'One thing', 'Two things', 'Three things'];
+    if (weak.length) {
+      $('[data-q]').textContent = 'Done. Your list is ready.';
+      $('[data-title]').textContent = `${words[weak.length]} to fix first`;
+      draw(weak.map((x) => x.fix)); first = weak[0].fix[0];
+    } else {
+      $('[data-q]').textContent = "Done. That's a strong profile.";
+      $('[data-title]').textContent = 'Nothing basic to fix';
+      draw([['Look at what to post next', 'You have the basics. On the call we can go through your posts.']]); first = 'Look at what to post next';
+    }
+    const s = $('[data-startwith]'); s.hidden = false;
+    s.textContent = `We'll start with: ${first[0].toLowerCase()}${first.slice(1)}.`;
+    message();
+    if (focus) { $('[data-q]').focus({ preventScroll: true }); if (innerWidth < 900) $('[data-label]').scrollIntoView({ block: 'start' }); }
+  };
+  $('[data-back]').onclick = () => { got.pop(); step(); };
+  draw([Q[1].fix, Q[2].fix, Q[3].fix]); step(false);
+
+  // Times: the next five days he takes calls (no Fridays), two a day, always at least a day ahead.
+  const days = document.querySelector<HTMLElement>('[data-days]');
+  let picked = '';
+  const TIMES: Record<number, string[]> = { 0: ['11:30 am', '6:00 pm'], 1: ['10:00 am', '4:00 pm'], 2: ['11:00 am', '5:30 pm'], 3: ['12:30 pm', '6:00 pm'], 4: ['10:30 am', '7:00 pm'], 6: ['11:00 am', '12:00 pm'] };
+  function message() {
+    if (!picked) return;
+    $('[data-text]').textContent = `Hi Aashif, can we do the free 15-min audit on ${picked}, Dubai time?${first ? ` I'd like to start with this: ${first[0].toLowerCase()}${first.slice(1)}.` : ''}`;
+  }
+  if (days) {
+    days.replaceChildren();
+    const d = new Date(Date.now() + 4 * 36e5); // Dubai has no summer time
+    for (let n = 0; n < 5;) {
+      d.setUTCDate(d.getUTCDate() + 1);
+      const slots = TIMES[d.getUTCDay()]; if (!slots) continue; n++;
+      const f = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+      const box = document.createElement('div');
+      box.className = 'grid grid-cols-[1fr_1fr_1fr] items-center gap-2.5 border-t border-line py-3 min-[900px]:block min-[900px]:border min-[900px]:p-3';
+      const h = document.createElement('b'); h.className = 'font-semibold min-[900px]:mb-2 min-[900px]:block min-[900px]:text-base'; h.textContent = f({ weekday: 'short', day: 'numeric', month: 'short' }); box.append(h);
+      for (const t of slots) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pick w-full !px-3 text-center min-[900px]:mt-2 min-[900px]:text-base'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
+        const full = `${f({ weekday: 'long', day: 'numeric', month: 'long' })} at ${t}`; b.setAttribute('aria-label', full);
+        b.onclick = () => {
+          days.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          picked = full; $('[data-picked]').textContent = full; $('[data-status]').textContent = ''; $('[data-send]').hidden = false; message();
+          $('[data-picked]').focus({ preventScroll: true }); $('[data-send]').scrollIntoView({ block: 'nearest' });
+        };
+        box.append(b);
+      }
+      days.append(box);
+    }
+    document.querySelectorAll<HTMLElement>('[data-copy]').forEach((a) => a.addEventListener('click', () => {
+      navigator.clipboard?.writeText($('[data-text]').textContent!).then(() => { $('[data-status]').textContent = 'Copied. Paste it in the message and send.'; }, () => { $('[data-status]').textContent = "Your browser didn't let me copy. Select the text above instead."; });
+    }));
+  }
+</script>

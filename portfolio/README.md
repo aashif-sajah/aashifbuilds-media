@@ -1,7 +1,9 @@
-# Portfolio site for fitness coaches
+# aashifbuilds.me
 
-Aashif's personal-brand site. Plain HTML, CSS and JS with no build step. Vercel serves this folder (root directory `portfolio`).
+Personal site for fitness coaches. Astro, Tailwind CSS, GSAP (loaded only when the page scrolls near it).
 
-- **Booking link:** every audit button has `data-book`. To switch to a booking page, change those `href`s and the text in the `data-book-hint` lines in `index.html`.
-- **Own domain:** change the `og:image` address and remove the `noindex` line in `index.html`.
-- **Rules:** no prices, no invented clients or results, no mention of ScaleDev. The demo coach and leads must stay labelled as made up.
+- `npm install`, then `npm run dev`. `npm run build` writes `dist/`.
+- `src/data/site.ts`: links, and `BOOKING_URL`. Leave it empty and visitors pick a time and send it as a message. Paste a Google appointment page address and the calendar shows instead.
+- `src/data/work.ts`: the eight projects. Only confirmed facts go in here.
+- `src/pages/index.astro`: page order and the About photo.
+- The site has `noindex` until the domain is connected (`src/layouts/Base.astro`).

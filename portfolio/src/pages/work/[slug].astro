@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Path from '../../components/Path.astro';
+import { works } from '../../data/work';
+import { CTA } from '../../data/site';
+import full from '../../assets/work/fullpg.jpg';
+import s1 from '../../assets/work/st1.jpg';
+import s3 from '../../assets/work/st3.jpg';
+export function getStaticPaths() { return works.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: works[(i + 1) % works.length] } })); }
+const { w, next } = Astro.props;
+const star = w.slug === 'star-access-scaffold', mine = w.slug === 'my-linkedin';
+const id = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const index = [...w.parts.map((p) => p[0]), ...(star ? ["How it's built", 'Screens', 'Decisions'] : mine ? ['The path'] : w.screens ? ['Screens'] : []), 'For a coach'];
+const marks = [[2, 82], [8, 14], [54, 66], [69, 42], [87, 44]];
+const row = 'scroll-mt-8 grid gap-3 border-t border-line py-9 min-[900px]:grid-cols-[3fr_9fr] min-[900px]:gap-6';
+---
+<Base title={`${w.name} | Aashif`} description={w.intro}>
+  <div class="wrap pb-16 min-[900px]:grid min-[900px]:grid-cols-[2fr_10fr] min-[900px]:gap-6">
+    <aside class="pt-4 min-[900px]:pt-6">
+      <div class="min-[900px]:sticky min-[900px]:top-8">
+        <a class="small block py-2 text-soft hover:text-ink" href="/#work">← All work</a>
+        <nav class="mt-4 hidden min-[900px]:block" aria-label="On this page" data-index>{index.map((t) => <a class="block border-l-[3px] border-transparent py-1.5 pl-3 text-base text-soft aria-[current]:border-ink aria-[current]:font-semibold aria-[current]:text-ink" href={`#${id(t)}`}>{t}</a>)}</nav>
+      </div>
+    </aside>
+    <article>
+      <h1 class="mt-4 text-[clamp(2.6rem,5vw,4.2rem)]">{w.name}</h1>
+      <p class="mt-3 mb-10 max-w-[40rem] text-soft">{w.intro}{w.url && <> <a class="link text-ink" href={w.url} target="_blank" rel="noopener">{w.urlName}</a></>}</p>
+      {w.parts.map(([t, a, b], i) => (
+        <section id={id(t)} class={row} class:list={[i === 0 && '!border-ink']}>
+          <h2 class="!text-[1.19rem] !leading-snug !font-semibold !tracking-normal">{t}</h2>
+          <div class="max-w-[44rem]"><p class="display text-[1.6rem] leading-[1.18] min-[900px]:text-[1.9rem]">{a}</p>{b && <p class="mt-3">{b}</p>}</div>
+        </section>
+      ))}
+
+      {mine && <section id="the-path" class={row}><h2 class="!text-[1.19rem] !font-semibold !tracking-normal">The path</h2><Path /></section>}
+
+      {star && (<>
+        <section id="how-it-s-built" class={row}>
+          <h2 class="!text-[1.19rem] !font-semibold !tracking-normal">How it's built</h2>
+          <div class="grid gap-3 min-[900px]:grid-cols-[1fr_24px_1fr_24px_1fr] min-[900px]:items-stretch">
+            <div class="border border-ink p-4"><b class="font-semibold">Visitor</b><p class="small">Lands on any page</p></div>
+            <span class="rotate-90 self-center justify-self-center min-[900px]:rotate-0" aria-hidden="true">→</span>
+            <div class="grid gap-3">{[['Quote button', 'Repeated down the page'], ['WhatsApp button', 'Always on screen'], ['Sara, AI assistant', 'Asks questions, collects details']].map(([a, b]) => <div class="border border-ink p-4"><b class="font-semibold">{a}</b><p class="small">{b}</p></div>)}</div>
+            <span class="rotate-90 self-center justify-self-center min-[900px]:rotate-0" aria-hidden="true">→</span>
+            <div class="flex flex-col justify-center bg-ink p-4 text-white"><b class="font-semibold">The team</b><p class="small">Gets the enquiry. Sara sends hers by email, on her own.</p></div>
+          </div>
+        </section>
+        <section id="screens" class={row}>
+          <h2 class="!text-[1.19rem] !font-semibold !tracking-normal">Screens</h2>
+          <div>
+            <p class="display text-[1.6rem] leading-[1.18] min-[900px]:text-[1.9rem]">Five chances to ask, on one page.</p>
+            <div class="mt-6 grid grid-cols-[2fr_3fr] items-start gap-5 min-[900px]:gap-9">
+              <div class="relative" data-marks><Image src={full} alt="The whole Star Access Scaffold home page, with five quote buttons marked" widths={[310, 620]} sizes="(min-width: 900px) 340px, 38vw" class="w-full" />{marks.map(([t, l], i) => <i class="absolute grid size-7 -translate-1/2 place-items-center rounded-full bg-[#767676] text-sm font-semibold text-white not-italic transition-colors duration-300 data-on:bg-[#d9430b]" style={`top:${t}%;left:${l}%`} data-on>{i + 1}</i>)}</div>
+              <div class="space-y-7 min-[900px]:sticky min-[900px]:top-8">
+                <figure><Image src={s1} alt="Top of the home page with a Get a Quote button" widths={[480, 900, 1300]} sizes="(min-width: 900px) 460px, 55vw" class="border border-line" /><figcaption class="small mt-2"><b>2</b>&ensp;First thing they read</figcaption></figure>
+                <figure><Image src={s3} alt="A Request a Quote box under the company's numbers" widths={[380, 760]} sizes="(min-width: 900px) 460px, 55vw" class="border border-line" /><figcaption class="small mt-2"><b>3</b>&ensp;After the reasons to trust them</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="decisions" class={row}>
+          <h2 class="!text-[1.19rem] !font-semibold !tracking-normal">Decisions</h2>
+          <div class="grid gap-7 min-[900px]:grid-cols-2">
+            <div><h3>One action, repeated</h3><p class="mt-1 text-soft">Call us, email us, read more: too many choices and people pick none. Here the main button always leads to a quote.</p></div>
+            <div><h3>An assistant that does the asking</h3><p class="mt-1 text-soft">A form waits to be filled in. Sara asks a question at a time and sends the team what she collected.</p></div>
+          </div>
+        </section>
+      </>)}
+
+      {w.screens && (
+        <section id="screens" class={row}>
+          <h2 class="!text-[1.19rem] !font-semibold !tracking-normal">Screens</h2>
+          <div class:list={['grid items-start gap-6', w.screens.length > 1 && 'min-[900px]:grid-cols-[3fr_1fr]']}>
+            {w.screens.map((s) => <figure class:list={[s.phone && 'max-w-[220px]']}><Image src={s.src} alt={s.alt} widths={s.phone ? [360] : [700, 1100, 1400].filter((x) => x <= s.src.width)} sizes={s.phone ? '220px' : '(min-width: 900px) 760px, 100vw'} class="w-full border border-line" /><figcaption class="small mt-2 text-soft">{s.cap}</figcaption></figure>)}
+          </div>
+        </section>
+      )}
+
+      <section id="for-a-coach" class={row}>
+        <h2 class="!text-[1.19rem] !font-semibold !tracking-normal">What this means for a coach</h2>
+        <div class="max-w-[44rem]"><p class="display text-[1.6rem] leading-[1.18] min-[900px]:text-[1.9rem]">{w.coach}</p><p class="mt-6"><a class="btn" href="/#book">{CTA}</a></p></div>
+      </section>
+      <a class="flex items-baseline justify-between gap-6 border-t border-ink py-7 hover:underline" href={`/work/${next.slug}/`}><span class="small text-soft">Next</span><span class="display text-[1.6rem] min-[900px]:text-[2rem]">{next.name} →</span></a>
+    </article>
+  </div>
+  <Footer slot="footer" />
+</Base>
+<script>
+  // the index on the left follows the section you're reading
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-index] a')];
+  const secs = links.map((l) => document.querySelector(l.hash)!);
+  const mark = () => {
+    let i = 0; secs.forEach((s, n) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) i = n; });
+    if (innerHeight + scrollY >= document.body.scrollHeight - 4) i = secs.length - 1;
+    links.forEach((l, n) => (n === i ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  // the five quote buttons light up as they pass the middle of the screen
+  const dots = document.querySelectorAll<HTMLElement>('[data-marks] i');
+  if (dots.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lit = () => dots.forEach((d) => d.toggleAttribute('data-on', d.getBoundingClientRect().top < innerHeight * 0.72));
+    addEventListener('scroll', lit, { passive: true }); lit();
+  }
+</script>
